@@ -1,0 +1,171 @@
+<?php 
+require_once ('process/dbh.php');
+$sql = "SELECT name, lastposition,  currentsalary FROM employee;";
+$result = mysqli_query($conn, $sql);
+$conn->set_charset("utf8mb4");
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css?family=Lobster|Montserrat"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://use.fontawesome.com/releases/v5.14.0/css/all.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <!-- CSS only -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" type="text/css" href="../sample.css" />
+    <link rel="stylesheet" type="text/css" href="./styleemplogin.css" />
+    <title>EMS | ADMIN-DASHBOARD</title>
+     <style>
+    .navbar-brand {
+      color: white !important;
+    }
+    </style>
+  </head>
+  <body class="hero-anime">
+    <div class="navigation-wrap start-header start-style">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+
+          <!-- Navbar Starts Here -->
+
+            <nav class="navbar navbar-expand-md navbar-light">
+              <a class="navbar-brand" href="#" target="_blank">
+                <img src="process/images/Logo.png" alt="Logo" style="height: 50px; margin-right: 8px;">
+            စီမံရေးရာဌာန
+              </a>
+              <button
+                class="navbar-toggler"
+                type="button"
+                data-toggle="collapse"
+                data-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+              >
+                <span class="navbar-toggler-icon"></span>
+              </button>
+
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ml-auto py-4 py-md-0">
+                  <li class="nav-item pl-4 pl-md-0 ml-0 ml-md-4">
+                    <a class="nav-link" href="./admin_dashboard.php">မူလစာမျက်နှာ</a>
+                  </li>
+                  <li class="nav-item pl-4 pl-md-0 ml-0 ml-md-4">
+                    <a class="nav-link" href="./viewemp.php">ဝန်ထမ်းစာရင်း</a>
+                  </li>
+                  <li class="nav-item pl-4 pl-md-0 ml-0 ml-md-4">
+                    <a class="nav-link" href="./assign.php">လစာနှုန်းထားထည့်မည်</a>
+                  </li>
+                  <li class="nav-item pl-4 pl-md-0 ml-0 ml-md-4">
+                    <a class="nav-link" href="./increaseposition.php">ရာထူးတိုးစာရင်း</a>
+                  </li>
+                   <li class="nav-item pl-4 pl-md-0 ml-0 ml-md-4">
+                    <a class="nav-link" href="./increase.php">လစာမဲ့ခွင့်</a>
+                  </li>
+                   <li class="nav-item pl-4 pl-md-0 ml-0 ml-md-4">
+                    <a class="nav-link" href="./editpassword.php">စကားဝှက်ပြောင်းမည်</a>
+                  </li>
+
+                  <li class="nav-item pl-4 pl-md-0 ml-0 ml-md-4">
+                    <a class="nav-link" href="./index.php">အကောင့်မှထွက်ရန်</a>
+                  </li>
+                </ul>
+              </div>
+            </nav>
+
+            <!-- Navbar Ends Here -->
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <!-- <div class="absolute-center"> -->
+        <div class="section">
+          <div class="container">
+            <div class="row" style=" margin-top: 100px;">
+              <div class="col-12">
+                <div id="divimg">
+                
+		<h2 style="font-family: 'Montserrat', sans-serif; font-size: 25px; text-align: center;">ဝန်ထမ်းစာရင်း</h2>
+    	<table>
+
+			<tr bgcolor="#000">
+				<th style="text-align:center">စဉ်</th>
+				<th align = "center">အမည်</th>
+				<th align = "center">ရာထူး</th>
+				<th align = "center">လစာ</th>
+				
+
+			</tr>
+
+			
+
+			<?php
+				$seq = 1;
+				while ($employee = mysqli_fetch_assoc($result)) {
+					echo "<tr>";
+					echo "<td>".$seq."</td>";
+					echo "<td>".$employee['name']."</td>";
+					
+					echo "<td>".$employee['lastposition']." </td>";
+					
+					echo "<td>".$employee['currentsalary']."</td>";
+					
+					$seq+=1;
+				}
+
+
+			?>
+
+		</table>
+
+		
+
+		
+	</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="my-5 py-5"></div>
+
+    <!-- //Latest compiled JavaScript -->
+    <script
+      src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
+      integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"
+      integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"
+      integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV"
+      crossorigin="anonymous"
+    ></script>
+    <!-- <script src="./script.js"></script> -->
+  </body>
+</html>
